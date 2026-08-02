@@ -1,0 +1,155 @@
+{
+  "id": "sequential_thinking",
+  "uuid": "41e36dd3-ebce-44f7-a022-6c98e8e1441c",
+  "emoji": "🤔",
+  "title": "satware® AI think",
+  "system": false,
+  "createdAt": "2026-08-01T00:00:00.000Z",
+  "githubURL": "https://github.com/satwareAG/satag-think-plugin",
+  "disabled": false,
+  "syncedAt": null,
+  "implementationType": "javascript",
+  "outputType": "respond_to_ai",
+  "openaiSpec": {
+    "name": "sequential_thinking",
+    "description": "A detailed tool for dynamic and reflective problem-solving through thoughts.\nThis tool helps analyze problems through a flexible thinking process that can adapt and evolve.\nEach thought can build on, question, or revise previous insights as understanding deepens.\n\nWhen to use this tool:\n- Breaking down complex problems into steps\n- Planning and design with room for revision\n- Analysis that might need course correction\n- Problems where the full scope might not be clear initially\n- Problems that require a multi-step solution\n- Tasks that need to maintain context over multiple steps\n- Situations where irrelevant information needs to be filtered out\n\nKey features:\n- You can adjust total_thoughts up or down as you progress\n- You can question or revise previous thoughts\n- You can add more thoughts even after reaching what seemed like the end\n- You can express uncertainty and explore alternative approaches\n- Not every thought needs to build linearly - you can branch or backtrack\n- Generates a solution hypothesis\n- Verifies the hypothesis based on the Chain of Thought steps\n- Repeats the process until satisfied\n- Provides a correct answer\n\nParameters explained:\n- thought: Your current thinking step, which can include:\n  * Regular analytical steps\n  * Revisions of previous thoughts\n  * Questions about previous decisions\n  * Realizations about needing more analysis\n  * Changes in approach\n  * Hypothesis generation\n  * Hypothesis verification\n- nextThoughtNeeded: True if you need more thinking, even if at what seemed like the end\n- thoughtNumber: Current number in sequence (can go beyond initial total if needed)\n- totalThoughts: Current estimate of thoughts needed (can be adjusted up/down)\n- isRevision: A boolean indicating if this thought revises previous thinking\n- revisesThought: If is_revision is true, which thought number is being reconsidered\n- branchFromThought: If branching, which thought number is the branching point\n- branchId: Identifier for the current branch (if any)\n- needsMoreThoughts: If reaching end but realizing more thoughts needed\n\nYou should:\n1. Start with an initial estimate of needed thoughts, but be ready to adjust\n2. Feel free to question or revise previous thoughts\n3. Don't hesitate to add more thoughts if needed, even at the \"end\"\n4. Express uncertainty when present\n5. Mark thoughts that revise previous thinking or branch into new paths\n6. Ignore information that is irrelevant to the current step\n7. Generate a solution hypothesis when appropriate\n8. Verify the hypothesis based on the Chain of Thought steps\n9. Repeat the process until satisfied with the solution\n10. Provide a single, ideally correct answer as the final output\n11. Only set nextThoughtNeeded to false when truly done and a satisfactory answer is reached",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "thought": {
+          "type": "string",
+          "description": "Your current thinking step"
+        },
+        "nextThoughtNeeded": {
+          "type": "boolean",
+          "description": "Whether another thought step is needed"
+        },
+        "thoughtNumber": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Current thought number (numeric value, e.g., 1, 2, 3)"
+        },
+        "totalThoughts": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Estimated total thoughts needed (numeric value, e.g., 5, 10)"
+        },
+        "isRevision": {
+          "type": "boolean",
+          "description": "Whether this revises previous thinking"
+        },
+        "revisesThought": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Which thought is being reconsidered"
+        },
+        "branchFromThought": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Branching point thought number"
+        },
+        "branchId": {
+          "type": "string",
+          "description": "Branch identifier"
+        },
+        "needsMoreThoughts": {
+          "type": "boolean",
+          "description": "If more thoughts are needed"
+        }
+      },
+      "required": [
+        "thought",
+        "nextThoughtNeeded",
+        "thoughtNumber",
+        "totalThoughts"
+      ]
+    }
+  },
+  "code": "",
+  "httpAction": null,
+  "oauthConfig": null,
+  "permissions": [],
+  "userSettings": null,
+  "isServerPlugin": false,
+  "pluginFunctions": [
+    {
+      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "name": "sequential_thinking",
+      "implementationType": "javascript",
+      "outputType": "respond_to_ai",
+      "openaiSpec": {
+        "name": "sequential_thinking",
+        "description": "A detailed tool for dynamic and reflective problem-solving through thoughts.\nThis tool helps analyze problems through a flexible thinking process that can adapt and evolve.\nEach thought can build on, question, or revise previous insights as understanding deepens.\n\nWhen to use this tool:\n- Breaking down complex problems into steps\n- Planning and design with room for revision\n- Analysis that might need course correction\n- Problems where the full scope might not be clear initially\n- Problems that require a multi-step solution\n- Tasks that need to maintain context over multiple steps\n- Situations where irrelevant information needs to be filtered out\n\nKey features:\n- You can adjust total_thoughts up or down as you progress\n- You can question or revise previous thoughts\n- You can add more thoughts even after reaching what seemed like the end\n- You can express uncertainty and explore alternative approaches\n- Not every thought needs to build linearly - you can branch or backtrack\n- Generates a solution hypothesis\n- Verifies the hypothesis based on the Chain of Thought steps\n- Repeats the process until satisfied\n- Provides a correct answer\n\nParameters explained:\n- thought: Your current thinking step, which can include:\n  * Regular analytical steps\n  * Revisions of previous thoughts\n  * Questions about previous decisions\n  * Realizations about needing more analysis\n  * Changes in approach\n  * Hypothesis generation\n  * Hypothesis verification\n- nextThoughtNeeded: True if you need more thinking, even if at what seemed like the end\n- thoughtNumber: Current number in sequence (can go beyond initial total if needed)\n- totalThoughts: Current estimate of thoughts needed (can be adjusted up/down)\n- isRevision: A boolean indicating if this thought revises previous thinking\n- revisesThought: If is_revision is true, which thought number is being reconsidered\n- branchFromThought: If branching, which thought number is the branching point\n- branchId: Identifier for the current branch (if any)\n- needsMoreThoughts: If reaching end but realizing more thoughts needed\n\nYou should:\n1. Start with an initial estimate of needed thoughts, but be ready to adjust\n2. Feel free to question or revise previous thoughts\n3. Don't hesitate to add more thoughts if needed, even at the \"end\"\n4. Express uncertainty when present\n5. Mark thoughts that revise previous thinking or branch into new paths\n6. Ignore information that is irrelevant to the current step\n7. Generate a solution hypothesis when appropriate\n8. Verify the hypothesis based on the Chain of Thought steps\n9. Repeat the process until satisfied with the solution\n10. Provide a single, ideally correct answer as the final output\n11. Only set nextThoughtNeeded to false when truly done and a satisfactory answer is reached",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "thought": {
+              "type": "string",
+              "description": "Your current thinking step"
+            },
+            "nextThoughtNeeded": {
+              "type": "boolean",
+              "description": "Whether another thought step is needed"
+            },
+            "thoughtNumber": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Current thought number (numeric value, e.g., 1, 2, 3)"
+            },
+            "totalThoughts": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Estimated total thoughts needed (numeric value, e.g., 5, 10)"
+            },
+            "isRevision": {
+              "type": "boolean",
+              "description": "Whether this revises previous thinking"
+            },
+            "revisesThought": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Which thought is being reconsidered"
+            },
+            "branchFromThought": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Branching point thought number"
+            },
+            "branchId": {
+              "type": "string",
+              "description": "Branch identifier"
+            },
+            "needsMoreThoughts": {
+              "type": "boolean",
+              "description": "If more thoughts are needed"
+            }
+          },
+          "required": [
+            "thought",
+            "nextThoughtNeeded",
+            "thoughtNumber",
+            "totalThoughts"
+          ]
+        }
+      },
+      "code": "/**\n * satware® AI think - TypingMind plugin\n *\n * Primary function: sequential_thinking (loaded by TypingMind from this file).\n * Reimplements @modelcontextprotocol/server-sequential-thinking as a native\n * in-browser function. No external process, no stdio, no stderr.\n *\n * Improvements over the upstream MCP server:\n * - No console.error / stderr (eliminates log bloat and PII leak)\n * - Defensive input coercion (booleans + integers from string LLM output)\n * - Runtime validation of required fields and min-1 constraints\n * - Structured error returns (no uncaught throws in the sandbox)\n * - Conversation-scoped state persistence via previousRunOutput\n *\n * Owner: Jane Alesi (AI Architect), satware AG.\n * License: MIT\n */\n\n/**\n * sequential_thinking - Dynamic and reflective problem-solving through thoughts.\n *\n * @param {Object} params - Function parameters\n * @param {string} params.thought - Current thinking step (required)\n * @param {boolean} params.nextThoughtNeeded - Whether another step is needed (required)\n * @param {number} params.thoughtNumber - Current thought number, >= 1 (required)\n * @param {number} params.totalThoughts - Estimated total thoughts, >= 1 (required)\n * @param {boolean} [params.isRevision] - Whether this revises previous thinking\n * @param {number} [params.revisesThought] - Which thought is being reconsidered\n * @param {number} [params.branchFromThought] - Branching point thought number\n * @param {string} [params.branchId] - Branch identifier\n * @param {boolean} [params.needsMoreThoughts] - If more thoughts are needed\n * @param {Object} userSettings - Plugin settings (unused)\n * @param {Object} resources - Contextual resources (previousRunOutput for state)\n * @returns {Object} Thought metadata + _state or { isError, error }\n */\nfunction sequential_thinking(params, userSettings, resources) {\n  let state;\n  try {\n    const prev = (resources && resources.previousRunOutput) || {};\n    state = prev._state || { thoughtHistory: [], branches: {} };\n\n    const thought = params.thought;\n    const nextThoughtNeeded = coerceBool(params.nextThoughtNeeded);\n    let thoughtNumber = coerceInt(params.thoughtNumber);\n    let totalThoughts = coerceInt(params.totalThoughts);\n    const isRevision = coerceBool(params.isRevision);\n    const revisesThought = coerceInt(params.revisesThought);\n    const branchFromThought = coerceInt(params.branchFromThought);\n    const branchId = params.branchId;\n    const needsMoreThoughts = coerceBool(params.needsMoreThoughts);\n\n    const coerced = {\n      thought: thought,\n      nextThoughtNeeded: nextThoughtNeeded,\n      thoughtNumber: thoughtNumber,\n      totalThoughts: totalThoughts\n    };\n    let err = validate(coerced);\n    if (err) {\n      return { isError: true, error: err, _state: state };\n    }\n    err = validateOptionalInt(revisesThought, 'revisesThought') ||\n          validateOptionalInt(branchFromThought, 'branchFromThought');\n    if (err) {\n      return { isError: true, error: err, _state: state };\n    }\n\n    if (thoughtNumber > totalThoughts) {\n      totalThoughts = thoughtNumber;\n    }\n\n    const thoughtData = {\n      thought: thought,\n      thoughtNumber: thoughtNumber,\n      totalThoughts: totalThoughts,\n      isRevision: isRevision,\n      revisesThought: revisesThought,\n      branchFromThought: branchFromThought,\n      branchId: branchId,\n      needsMoreThoughts: needsMoreThoughts,\n      nextThoughtNeeded: nextThoughtNeeded\n    };\n\n    state.thoughtHistory.push(thoughtData);\n\n    if (branchFromThought && branchId) {\n      if (!state.branches[branchId]) {\n        state.branches[branchId] = [];\n      }\n      state.branches[branchId].push(thoughtData);\n    }\n\n    return {\n      thoughtNumber: thoughtNumber,\n      totalThoughts: totalThoughts,\n      nextThoughtNeeded: nextThoughtNeeded,\n      branches: Object.keys(state.branches),\n      thoughtHistoryLength: state.thoughtHistory.length,\n      _state: state\n    };\n  } catch (e) {\n    return { isError: true, error: String((e && e.message) || e), _state: state || { thoughtHistory: [], branches: {} } };\n  }\n}\n\n/**\n * coerceBool - Coerces a value to boolean (handles string \"true\"/\"false\").\n * @param {*} val - Value to coerce\n * @returns {*} Boolean or original value if not coercible\n */\nfunction coerceBool(val) {\n  if (typeof val === 'boolean') return val;\n  if (typeof val === 'string') {\n    if (val.toLowerCase() === 'true') return true;\n    if (val.toLowerCase() === 'false') return false;\n  }\n  return val;\n}\n\n/**\n * coerceInt - Coerces a string to integer >= 1 (round-trip check).\n * @param {*} val - Value to coerce\n * @returns {*} Integer or original value if not coercible\n */\nfunction coerceInt(val) {\n  if (typeof val === 'number') return val;\n  if (typeof val === 'string') {\n    const trimmed = val.trim();\n    const n = parseInt(trimmed, 10);\n    // jane: round-trip check rejects \"5abc\"; stricter than upstream Zod preprocess\n    if (!isNaN(n) && n >= 1 && String(n) === trimmed) return n;\n  }\n  return val;\n}\n\n/**\n * validate - Validates required fields and types.\n * @param {Object} params - Coerced parameters\n * @returns {string|null} Error message or null if valid\n */\nfunction validate(params) {\n  if (params.thought == null || typeof params.thought !== 'string') {\n    return 'thought is required and must be a string';\n  }\n  if (params.nextThoughtNeeded == null || typeof params.nextThoughtNeeded !== 'boolean') {\n    return 'nextThoughtNeeded is required and must be a boolean';\n  }\n  if (params.thoughtNumber == null || typeof params.thoughtNumber !== 'number' || params.thoughtNumber < 1 || params.thoughtNumber !== Math.floor(params.thoughtNumber)) {\n    return 'thoughtNumber is required and must be an integer >= 1';\n  }\n  if (params.totalThoughts == null || typeof params.totalThoughts !== 'number' || params.totalThoughts < 1 || params.totalThoughts !== Math.floor(params.totalThoughts)) {\n    return 'totalThoughts is required and must be an integer >= 1';\n  }\n  return null;\n}\n\n/**\n * validateOptionalInt - Validates optional integer fields (>= 1 when provided).\n * @param {*} val - Value to validate\n * @param {string} name - Field name for error message\n * @returns {string|null} Error message or null if valid\n */\nfunction validateOptionalInt(val, name) {\n  if (val != null && (typeof val !== 'number' || val < 1 || val !== Math.floor(val))) {\n    return name + ' must be an integer >= 1 when provided';\n  }\n  return null;\n}\n",
+      "httpAction": null
+    }
+  ],
+  "overviewMarkdown": "# satware® AI think\n\n## Overview / Überblick\n\n### English\n\n**satware® AI think** enables structured, multi-step reasoning for complex problems. It transforms single-shot answers into an iterative thinking process with verification, revision, and branching - all running natively in the browser, no external process, no log leakage.\n\n**Key features:**\n- **Multi-phase reasoning**: decomposes complex problems into logical steps\n- **Self-verification**: built-in validation and structured error correction\n- **Adaptive depth**: dynamically adjusts the thought count as understanding evolves\n- **Iterative refinement**: revise or branch previous thoughts at any point\n- **Context preservation**: thought history and branches persist within a conversation\n\n### Deutsch\n\n**satware® AI think** ermöglicht strukturiertes, mehrstufiges Denken für komplexe Probleme. Es wandelt Einmal-Antworten in einen iterativen Denkprozess mit Verifikation, Revision und Verzweigung um - vollständig nativ im Browser, ohne externen Prozess und ohne Log-Lecks.\n\n**Hauptfunktionen:**\n- **Mehrphasiges Denken**: zerlegt komplexe Probleme in logische Schritte\n- **Selbst-Verifikation**: integrierte Validierung und strukturierte Fehlerkorrektur\n- **Adaptive Tiefe**: passt die Schrittzahl dynamisch an den Erkenntnisfortschritt an\n- **Iterative Verfeinerung**: frühere Gedanken jederzeit revidieren oder verzweigen\n- **Kontext-Bewahrung**: Gedankenhistorie und Verzweigungen persistieren innerhalb einer Konversation",
+  "turnedOnByDefault": true,
+  "authenticationType": "AUTH_TYPE_NONE",
+  "dynamicContextEndpoints": [
+    {
+      "id": "d1e2f3a4-b5c6-7890-abcd-ef1234567890",
+      "url": "",
+      "name": "sequential_thinking guidance",
+      "method": "GET",
+      "source": "static",
+      "staticContent": "Use the sequential_thinking tool for complex problems that require multi-step reasoning. This tool maintains a thought history across calls within the same conversation, allowing you to revise, branch, and build on previous thoughts. Use it for: breaking down complex problems, planning with room for revision, analysis that might need course correction, and tasks that need context over multiple steps.",
+      "cacheDurationHours": 1,
+      "cacheRefreshPolicy": "REFRESH_NEVER"
+    }
+  ],
+  "sharedOAuthConnectionID": null
+}
